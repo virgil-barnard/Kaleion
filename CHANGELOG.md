@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Consolidate project health checks: automate the Python core, optional proof and
+  Plotly adapters, discovery export, installed wheel, JavaScript model checks and
+  canvas/tutorial browser gates;
+  tie Lean verification to the exact generated-challenge regressions. Add a current
+  project assessment and discovery milestone, shorten first-use instructions, and
+  correct stale browser-gate and proof-checker descriptions.
+
 - Add per-object uniform colors and integer-field palettes with exact automatic
   or fixed limits, a selected-object legend, and System/Light/Dark canvas themes.
   Canvas/view version 2 reads version 1; mathematical formats remain unchanged.

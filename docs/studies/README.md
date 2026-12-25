@@ -6,30 +6,49 @@ arguments are an existing origin and an output directory. `KALEION_PYTHON`,
 `KALEION_PLAYWRIGHT_MODULE` and `KALEION_BROWSER_OPTIONS` support an existing local
 runtime. Core tests do not require a browser.
 
-`node docs/studies/check-relation-notation.cjs` is a second current-shell gate
-for short rules and text/control conversion. It constructs modular, lattice and
-binary projective incidences from a blank canvas, including invalid drafts and
-delayed parse responses. It accepts the same optional runtime configuration.
+## Offline model checks
 
-`check-scene-model.mjs` checks pure geometry and lossless view documents offline.
+These need Node but no browser or Python host:
 
-`check-field-guide.cjs` checks current captured-field exploration and draft
-retention. `check-canvas-tutorial.cjs` builds the introductory workflow and opens
-the original eleven catalog entries. `check-division-motion.cjs` builds a measured
-displacement, cyclic reindexing and Euclidean shear from blank, opens the four
-division canvases, checks the modular composition counterexample, and exercises
-replay, invalid drafts, syntax conversion and a narrow emulated-touch layout.
-These current-shell gates use the same runtime options above.
+```sh
+node docs/studies/check-scene-model.mjs
+node docs/studies/check-color-model.mjs
+node docs/studies/check-comparison-record.mjs
+```
 
-`check-reindexing.cjs` constructs measured 0/1 contents, repeats, truncates and
-joins domains, follows copied parents, and derives a guarded address map for
-unrelated 3D occurrences from blank. It also checks nonunit failure isolation,
-both added saved canvases, copy-split reversal and a 360px emulated-touch sheet.
+They check geometry and lossless view documents, exact integer color scales and
+view-format compatibility, and versioned finite questions with exact capture
+identities and explicit expansion choices. They do not exercise browser controls.
 
-The remaining `.cjs` scripts record earlier authoring, evidence and spatial UI
-experiments. They target the controls at commit `19928e6`, including the now
-removed Focus surface and mode toolbar. Use a checkout of that commit to reproduce
-those historical results. They are not acceptance gates for the current shell.
-Their mathematical contracts continue in Python tests; the current gate covers
-creation, relations, totals, ordered measurement, comparison, coverage, captured
-weighted evidence, lesson import, replay, view state and emulated touch.
+## Current browser gates
+
+Run each with `node docs/studies/<filename>` from the repository root. All use
+the optional runtime configuration described above.
+
+| Script | Main contract exercised |
+| --- | --- |
+| `check-continuous-canvas.cjs` | Creation, relations, measurements, comparison, coverage, captured evidence, replay, view state and the current single-canvas shell |
+| `check-relation-notation.cjs` | Short rules and text/control conversion across modular, lattice and binary projective incidences; invalid drafts and delayed parsing |
+| `check-field-guide.cjs` | Captured-field exploration and draft retention |
+| `check-canvas-tutorial.cjs` | Introductory workflow from blank, catalog controls, measured motion, contributor inspection, exact comparison and save/reopen |
+| `check-division-motion.cjs` | Measured displacement, cyclic reindexing, Euclidean shear, saved division canvases and a modular-composition counterexample |
+| `check-reindexing.cjs` | Measured contents, repeat/truncate/join, copied parents, guarded 3D address maps, failure isolation and reversed copy paths |
+| `check-residue-fibers.cjs` | Measured fiber ranks, kernel motion, scalar-driven repetition, parameter cases and comparisons |
+| `check-colors-equality.cjs` | Themes, exact color limits, successful/failed saved comparisons, evidence navigation and exact document preservation |
+| `check-statements.cjs` | Quotient indicators, parameter scope, assumptions, total sums, 3D expansion, invalid formulas and versioned question save/reopen |
+
+Several gates include keyboard operation and narrow emulated-touch layouts.
+Passing those checks does not establish physical-touch, screen-reader or
+uncoached-user usability.
+
+## Historical browser studies
+
+The following scripts target earlier controls, including the removed Focus
+surface and mode toolbar: `check-touch-study.cjs`,
+`check-construction-studio.cjs`, `check-spatial-workspace.cjs`,
+`check-shared-scene.cjs`, `check-relation-workbench.cjs`,
+`check-construction-inspector.cjs`, and `check-saved-canvases.cjs`.
+Use the corresponding historical implementation (the pre-reset studio is at
+commit `19928e6`) to reproduce those studies. They are not acceptance gates for
+the current shell. Their mathematical contracts continue in Python tests and the
+current browser gates above.

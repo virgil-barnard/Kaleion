@@ -34,7 +34,7 @@ standalone order action, and the scalar-inspection boundary.
 constructions in the Python core; it does not choose from prerecorded lessons.
 It is deliberately outside the installed core API. The latest
 [weighted-evidence investigation](WEIGHTED_EVIDENCE.md) constructs a finite Radon
-reconstruction through the shared controls and follows its nested measurements. All eleven lessons remain
+reconstruction through the shared controls and follows its nested measurements. All twelve lessons remain
 the coverage target, not a claim about what this first editor can author.
 
 [Parameter cases](PARAMETER_CASES.md) now declare exact integers once, use them
@@ -85,10 +85,12 @@ capture descriptions and scoped references across investigations.
 
 ## Run the study
 
-For an example to inspect before building, use the five
+For an example to inspect before building, use the
 [saved canvases and first-five-minutes guide](../examples/canvases/README.md).
-They open through **Open**. Choose Workspace for the overview or Focus for the
-selected object's occurrences and construction tools.
+They open through **Open**. The current interface has one canvas: select an
+object and choose **Details** for its construction tools, or select an occurrence
+to inspect its captured evidence. **Open → Start walkthrough** guides a new
+construction through those same controls.
 
 From the repository root, use the existing environment:
 
@@ -116,7 +118,11 @@ The current editor admits 60 objects, 2000 occurrences per
 evaluated operation, and 40 recorded history steps. The existing 32 MiB capture
 import budget still applies; these limits do not promise every combination fits.
 
-## Selection scope comes before the tool
+## Earlier interaction study: selection scope comes before the tool
+
+This section records the former Focus/Workspace interface. Use the
+[continuous-canvas guide](CONTINUOUS_CANVAS.md) and
+[canvas tutorial](CANVAS_TUTORIAL.md) for the current controls.
 
 Workspace name handles select objects; cells and points inspect occurrences.
 **Move objects** changes view offsets; **Connections** shows named input/read
