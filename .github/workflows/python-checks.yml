@@ -99,7 +99,8 @@ jobs:
 
   browser:
     name: Canvas and tutorial in Chromium
-    runs-on: ubuntu-latest
+    # Match the pinned Playwright release's supported native dependency set.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
