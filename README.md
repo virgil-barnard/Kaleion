@@ -4,9 +4,39 @@
 
 A working Python reference model for constructing integer arrangements, inspecting them through relations, deriving new arrangements from counts, and using those results to transform other arrangements. Definitions are symbolic; evaluation, mathematical state, provenance, and motion are separate.
 
-This release starts with the primitive classes and operators. A [Jupyter walkthrough](notebooks/01_discovery_workbench.ipynb) provides an initial programmatic viewer with interactive Plotly plots, 3D rotation, scrubbable animations, and embedded MP4 videos. It also exports definitions, captured workspaces, and sampled motion as JSON. The existing single-HTML authoring prototype remains a separate application; an adapter between them has not been implemented.
+The installed `kaleion` package supplies the mathematical core. This source checkout
+also includes an experimental browser canvas for authoring constructions, following
+their evidence, and saving investigations, plus twelve [Jupyter lessons](notebooks/README.md)
+with interactive plots and recorded motion. The canvas is a local Python application
+under `examples/`; it is not installed with the core wheel. Optional statement and
+proof adapters exercise a narrow boundary, including one checked Lean proposition;
+they do not establish general proof automation or translator correctness.
 
 Kaleion began as the renamed Icarus Python v0.1 baseline. The package version remains **0.1.0**; [CHANGELOG.md](CHANGELOG.md) records the baseline and subsequent unreleased refinements.
+
+## Start with one investigation
+
+With Python 3.11 or newer on WSL, Linux, or macOS:
+
+```sh
+git clone https://github.com/virgil-barnard/Kaleion.git kaleion
+cd kaleion
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -e .
+python3 -m examples.studio
+```
+
+Open **http://127.0.0.1:8765**, then choose **Open → Start walkthrough**.
+The [first-motion tutorial](docs/CANVAS_TUTORIAL.md) constructs a triangle, counts
+its rows, uses those counts to move independent markers, and follows a marker back
+to its contributors. Finish by comparing a formula, changing a parameter, and
+saving/reopening the canvas. NumPy is the only runtime dependency for this path.
+
+The canvas is an experimental authoring study; uncoached use, physical touch, and
+screen-reader usability remain unverified. See [project status and next milestone](docs/PROJECT_STATUS.md)
+for the current assessment, or [Run it](#run-it) for core checks and optional proof
+tools. Notebook setup is under [Explore in Jupyter](#explore-in-jupyter).
 
 ## A glimpse of the lessons
 
@@ -170,7 +200,7 @@ python3 -m pip install -e .
 With the environment activated, run the example and tests:
 
 ```sh
-python3 examples/discovery.py
+python3 examples/discovery.py --out build/example-output
 python3 -m unittest discover -s tests -v
 ```
 
@@ -208,8 +238,9 @@ proof; Lean must still elaborate it and a proof term must be checked independent
 The separate [`proofs/lean`](proofs/lean/README.md) project exercises that boundary
 for the small order-indicator goal. Its committed challenge must exactly equal the
 regenerated source; a different module imports and proves it. Lean, Mathlib and the
-goal identity are pinned, while CI builds the proof, audits axioms, and invokes two
-additional checkers. This establishes one exact proposition only—not the correctness
+goal identity are pinned, while CI builds the proof, audits axioms, and runs
+LeanChecker. Nano-Do is disabled because it cannot read the pinned Lean export
+format; it is not counted as verification. This establishes one exact proposition only—not the correctness
 of the Kaleion-to-Lean translator or any larger quotient theorem.
 
 ## Explore in Jupyter
@@ -262,13 +293,16 @@ See [notebooks/README.md](notebooks/README.md) for VS Code/WSL usage, offline ex
 
 The distribution and import name are both `kaleion`. For scripts written against the previous package, change `from icarus import ...` to `from kaleion import ...`; the old import namespace is not installed by this package. Install from this checkout using the command above.
 
-The example writes three files to `examples/output/`:
+The command above writes three files to the ignored `build/example-output/` directory:
 
 - `construction-graph.json`: symbolic operation definitions and their dependencies.
 - `workspace.json`: exact evaluated states, parameters, provenance, observations, undo history, and pending redo.
 - `motion.json`: sampled forward and reversed motion tracks for a 3D example.
 
-The included outputs were produced by the example. Running it again creates new source identities and capture timestamps, while preserving the mathematical results.
+The reference copies in `examples/output/` were produced by the same example.
+The explicit `--out` path keeps routine runs from overwriting them. Running it
+again creates new source identities and capture timestamps, while preserving the
+mathematical results.
 
 ## Count an incidence, then arrange the counts
 

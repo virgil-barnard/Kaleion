@@ -1,0 +1,135 @@
+name: Python and presentation checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: Core and wheel (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Create virtual environment
+        run: |
+          python3 -m venv .venv
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+          echo "VIRTUAL_ENV=$GITHUB_WORKSPACE/.venv" >> "$GITHUB_ENV"
+      - name: Install core
+        run: python3 -m pip install -e .
+      - name: Test core and source examples
+        run: python3 -m unittest discover -s tests -v
+      - name: Run discovery example
+        run: python3 examples/discovery.py --out build/example-output
+      - name: Build wheel
+        run: python3 -m pip wheel --no-deps . --wheel-dir dist
+      - name: Test installed wheel outside the checkout
+        run: |
+          KALEION_WHEEL_ENV="$RUNNER_TEMP/kaleion-wheel"
+          python3 -m venv "$KALEION_WHEEL_ENV"
+          "$KALEION_WHEEL_ENV/bin/python3" -m pip install dist/kaleion-*.whl
+          cd "$RUNNER_TEMP"
+          "$KALEION_WHEEL_ENV/bin/python3" -I - <<'PY'
+          from pathlib import Path
+          import sys
+          import kaleion
+          from kaleion import Collection, F
+
+          assert Path(kaleion.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
+          huge = 2**80 + 1
+          result = Collection.literal([huge, huge + 1]).with_values(F.value + 1).evaluate()
+          assert result.values.tolist() == [huge + 1, huge + 2]
+          print("Installed wheel imports and preserves exact integers outside the checkout.")
+          PY
+
+  optional-adapters:
+    name: Optional Z3 and Plotly adapters
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Create virtual environment
+        run: |
+          python3 -m venv .venv
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+          echo "VIRTUAL_ENV=$GITHUB_WORKSPACE/.venv" >> "$GITHUB_ENV"
+      - name: Install optional adapters without Jupyter or video tooling
+        run: python3 -m pip install -e '.[proof]' 'plotly>=6,<7'
+      - name: Run all tests and reject skipped adapter coverage
+        run: |
+          python3 - <<'PY'
+          import unittest
+
+          suite = unittest.defaultTestLoader.discover("tests")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if result.skipped:
+              raise SystemExit("Optional-adapter job must run without skips: " + repr(result.skipped))
+          raise SystemExit(0 if result.wasSuccessful() else 1)
+          PY
+
+  presentation-models:
+    name: Offline JavaScript contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node docs/studies/check-scene-model.mjs
+      - run: node docs/studies/check-color-model.mjs
+      - run: node docs/studies/check-comparison-record.mjs
+
+  browser:
+    name: Canvas and tutorial in Chromium
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install the local studio host
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python3 -m pip install -e .
+          echo "KALEION_PYTHON=$GITHUB_WORKSPACE/.venv/bin/python3" >> "$GITHUB_ENV"
+      - name: Install a pinned browser test runtime outside the repository
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kaleion-browser" --no-save --package-lock=false playwright@1.57.0
+          node "$RUNNER_TEMP/kaleion-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          echo "KALEION_PLAYWRIGHT_MODULE=$RUNNER_TEMP/kaleion-browser/node_modules/playwright" >> "$GITHUB_ENV"
+      - name: Exercise the continuous canvas through public controls
+        run: node docs/studies/check-continuous-canvas.cjs
+      - name: Exercise the introductory walkthrough and saved canvases
+        run: node docs/studies/check-canvas-tutorial.cjs
+      - name: Preserve browser evidence on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: canvas-failure-artifacts
+          path: |
+            build/continuous-canvas-check/
+            build/tutorial-check/
+          if-no-files-found: ignore
+          retention-days: 7

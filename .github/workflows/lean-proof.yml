@@ -5,8 +5,19 @@ on:
     branches: [main]
     paths:
       - "proofs/lean/**"
-      - "examples/statements/lean.py"
+      - "src/**"
+      - "examples/**"
       - "tests/test_lean_requests.py"
+      - "pyproject.toml"
+      - ".github/workflows/lean-proof.yml"
+  push:
+    branches: [main]
+    paths:
+      - "proofs/lean/**"
+      - "src/**"
+      - "examples/**"
+      - "tests/test_lean_requests.py"
+      - "pyproject.toml"
       - ".github/workflows/lean-proof.yml"
   workflow_dispatch:
 
@@ -18,6 +29,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify the committed challenge matches its generated request
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python3 -m pip install -e .
+          .venv/bin/python3 -m unittest discover -s tests -p test_lean_requests.py -v
       - uses: leanprover/lean-action@v1
         env:
           LEAN_NUM_THREADS: "1"

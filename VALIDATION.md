@@ -1,5 +1,39 @@
 # Validation · 0.1.0
 
+## Project health and discovery milestone · December 25, 2026
+
+Assessment started from merged `main` at `4ccb6c2`. This increment changes CI and
+documentation; it does not change mathematical operations, saved formats, browser
+behavior, dependencies or proof claims. [Project status](docs/PROJECT_STATUS.md)
+records the goal, delivered capabilities and next acceptance milestone.
+
+- Python 3.12.16, NumPy 2.3.5: the baseline without optional adapters ran 286
+  tests with five skip entries (the Z3 test class and four Plotly tests).
+  After installing Z3 4.16.0 and Plotly 6.9.0, `python3 -m unittest discover -s
+  tests -v` ran **303 tests, all passing, no skips**.
+- `python3 examples/discovery.py --out build/example-output` passes, leaving
+  committed reference exports untouched.
+- `python3 -m pip wheel --no-build-isolation --no-deps . --wheel-dir dist`
+  passes. Installing that wheel into a separate venv with NumPy 2.5.5 and running
+  Python in isolated mode resolves `kaleion` from that venv and preserves exact
+  arithmetic above 64 bits. The new CI also executes its wheel smoke outside the
+  checkout. The normal isolated build also passes with `python3 -m pip wheel
+  --no-deps . --wheel-dir build/isolated-wheel`.
+- Node 24.24.0 passes `check-scene-model.mjs`, `check-color-model.mjs` and
+  `check-comparison-record.mjs`. Workflow YAML parsing, embedded shell syntax,
+  edited documentation paths and `git diff --check` pass.
+- The current continuous-canvas and tutorial browser gates were attempted but
+  could not launch: the system Chromium wrapper points to a missing executable,
+  and Playwright's browser download returned HTTP 403. No browser assertion ran;
+  this is neither a UI pass nor an observed application regression. The workflow
+  adds both existing gates on a runner that installs Chromium.
+
+Python 3.11, hosted workflow execution, and Lean compilation were not run locally.
+The new workflow results must be checked on the pull request. Lean request tests
+are part of the passing Python suite; they are not a fresh Lean kernel check.
+No notebook/video reexecution, physical-touch trial, screen-reader trial or
+uncoached usability study is claimed.
+
 ## Pinned Lean proof boundary · September 30, 2026
 
 - The committed order-indicator challenge is byte-for-byte identical to the source

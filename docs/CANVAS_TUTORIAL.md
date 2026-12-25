@@ -14,7 +14,7 @@ and its extensions.
 
 ![Counts give independent zero-labeled markers their heights](images/canvas-first-motion.png)
 
-**Open** also offers ten worked canvases and a blank one. Choose a title to read
+**Open** also offers eighteen worked canvases and a blank one. Choose a title to read
 its description, then **Load example** to replace the current workspace. Save first
 if you want to keep it. **Choose a file** opens your own saved work. Starting the
 walkthrough by itself does not clear anything.
@@ -139,7 +139,7 @@ comparison report are tab-local and are not saved as a conjecture.
 
 The introductory path exercises the main create–relate–measure–place–inspect–compare
 loop. The following extensions expose the remaining shared controls without
-pretending one walkthrough covers all eleven notebooks. Load **Pack a triangle**
+pretending one walkthrough covers all twelve notebooks. Load **Pack a triangle**
 to inspect completed ranks/prefixes and reverse its packing movement.
 
 | Intent | Ordinary controls and declaration | Expected observation for `n=4` |
